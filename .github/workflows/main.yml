@@ -50,9 +50,8 @@ jobs:
           echo "ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
       - name: Build OmniMesh APK
-        env:
-          ANDROID_VERSION_CODE: ${{ 100000 + github.run_number }}
         run: |
+          export ANDROID_VERSION_CODE=$((100000 + GITHUB_RUN_NUMBER))
           ABI="${{ inputs.abi || 'arm64-v8a' }}"
           FLAG="--arm64"
           [ "$ABI" = "armeabi-v7a" ] && FLAG="--arm32"
